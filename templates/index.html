@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SPK Pemilihan VGA - Metode WP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Sistem Pendukung Keputusan Pemilihan VGA</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Data Alternatif VGA</div>
+            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+    <table class="table table-bordered table-striped">
+        <thead style="position: sticky; top: 0; z-index: 1;"> <tr class="table-dark">
+                <th>Nama VGA</th>
+                <th>Harga (Rp)</th>
+                <th>VRAM (GB)</th>
+                <th>Score</th>
+                <th>TDP (W)</th>
+                <th>Bus (Bit)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vga in vgas %}
+            <tr>
+                <td>{{ vga.nama }}</td>
+                <td>{{ "{:,.0f}".format(vga.harga) }}</td>
+                <td>{{ vga.vram }}</td>
+                <td>{{ vga.score }}</td>
+                <td>{{ vga.tdp }}</td>
+                <td>{{ vga.bus }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+        <div class="card">
+            <div class="card-header bg-success text-white">Masukkan Prioritas Anda (Nilai 1 - 5)</div>
+            <div class="card-body">
+                <form action="/hitung" method="POST">
+                    <div class="row">
+                        <div class="col-md-2 mb-3">
+                            <label>Harga (Murah)</label>
+                            <input type="number" name="w_harga" class="form-control" value="5" min="1" max="5">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label>VRAM (Besar)</label>
+                            <input type="number" name="w_vram" class="form-control" value="3" min="1" max="5">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Performa (Score)</label>
+                            <input type="number" name="w_score" class="form-control" value="4" min="1" max="5">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label>Hemat Daya</label>
+                            <input type="number" name="w_tdp" class="form-control" value="2" min="1" max="5">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Bandwidth (Bus)</label>
+                            <input type="number" name="w_bus" class="form-control" value="3" min="1" max="5">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">HITUNG REKOMENDASI (WP)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
